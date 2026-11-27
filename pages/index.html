@@ -1,22 +1,126 @@
 <!doctype html>
-<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c2b3a"><title>Digital Shield | Verificador de mensajes</title><link rel="icon" href="../favicon.ico?v=2"><link rel="stylesheet" href="../css/styles.css"><script defer src="../js/analysis.js"></script><script defer src="../js/content.js"></script><script defer src="../js/dictation.js"></script><script defer src="../js/main.js"></script></head>
-<body><a class="skip" href="#main">Saltar al contenido</a><header><nav><a class="brand" href="#inicio"><img src="../assets/images/digital-shield-symbol.png" width="36" height="41" alt="">Digital Shield</a><div class="actions"><a href="#aprender">Aprender</a><a href="#ayuda">Ayuda</a><a class="outline" href="#cuenta" id="accountLink">Iniciar sesión</a></div></nav></header>
-<main id="main" tabindex="-1"><div id="home"><section class="hero"><div><h1>¿Te llegó un<br> mensaje raro?</h1><p>Revisa señales de estafa y decide qué hacer.</p><a class="mint" href="#verificador">Verificar un mensaje</a><small>Puedes verificar sin crear una cuenta.</small></div><aside class="sample"><strong><img src="../assets/icons/message.svg" width="20" height="20" alt=""> Ejemplo de verificación</strong><blockquote>«Tu paquete está retenido. Paga hoy para recibirlo».</blockquote><div class="warning"><b><img src="../assets/icons/warning.svg" width="20" height="20" alt=""> Te piden pagar con urgencia</b><p>Consulta el estado del envío por el canal oficial.</p></div><small>Mensaje ficticio para practicar.</small></aside></section>
-<section class="card" id="verificador"><h2>Verificar un mensaje</h2><div class="actions"><button data-mode="msg" aria-pressed="true">Mensaje o enlace</button><button data-mode="call" aria-pressed="false">Describir una llamada</button></div><div class="columns"><div><p class="notice">Retira contraseñas, códigos y datos personales o financieros antes de pegar.</p><div id="prompts" hidden></div><label for="input" id="entryLabel">Mensaje o enlace</label><textarea id="input" maxlength="1500" autocomplete="off" placeholder="Pega aquí el mensaje o enlace sospechoso."></textarea><small id="count">0 / 1500</small><p class="muted">El análisis usa reglas en tu navegador. Los enlaces se tratan como texto. <a href="#privacidad">Cómo se usan tus datos</a></p><div class="actions"><button id="analyze" class="primary" disabled>Analizar</button><button id="clear" hidden>× Limpiar texto</button><button id="paste">Pegar texto</button><button id="mic">🎙 Dictar por voz</button></div><p role="status" id="entryStatus"></p></div><aside class="tip"><h3>¿Necesitas ayuda?</h3><button id="copyHelp">Ayuda para copiar y pegar</button></aside></div></section>
-<section class="card resources"><h3>Recursos y preferencias</h3><div class="grid"><a href="#contacto">Contacto de confianza</a><a href="#alertas">Alertas</a><a href="#privacidad">Privacidad</a><a href="#texto">Texto más grande</a></div></section><section class="notice quick"><h3>Guías rápidas</h3><a class="primary" href="#pasos">3 pasos antes de actuar</a></section></div><section id="view" hidden></section></main><dialog id="dialog"><div id="dialogBody"></div><button id="closeDialog">Cerrar</button></dialog><footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img class="product-logo" src="../assets/images/digital-shield.png" width="132" height="90" alt="Digital Shield">
-      <p>Un producto de CyberShield · Proyecto académico de HCI, UPC</p>
-    </div>
-    <div class="footer-links" aria-label="Enlaces del pie de página">
-      <a href="#verificador">Verificar</a>
-      <a href="#aprender">Aprender</a>
-      <a href="#ayuda">Ayuda</a>
-      <a href="#privacidad">Privacidad</a>
-    </div>
-    <p class="footer-credit">© 2026 CyberShield</p>
-  </div>
-</footer></body></html>
-
-
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c2b3a">
+    <title>Digital Shield | Verificador de mensajes</title>
+    <link rel="icon" href="../favicon.ico?v=2">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script defer src="../js/analysis.js">
+    </script>
+    <script defer src="../js/content.js">
+    </script>
+    <script defer src="../js/dictation.js">
+    </script>
+    <script defer src="../js/main.js">
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header>
+      <nav>
+        <a class="brand" href="#inicio">
+        <img src="../assets/images/digital-shield-symbol.png" width="36" height="41" alt="">Digital Shield</a>
+        <div class="actions">
+          <a href="#aprender">Aprender</a>
+          <a href="#ayuda">Ayuda</a>
+          <a class="outline" href="#cuenta" id="accountLink">Iniciar sesión</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <!-- HU-010 | Acceso público al verificador. -->
+      <div id="home">
+        <section class="hero">
+          <div>
+            <h1>¿Te llegó un<br> mensaje raro?</h1>
+            <p>Revisa señales de estafa y decide qué hacer.</p>
+            <a class="mint" href="#verificador">Verificar un mensaje</a>
+            <small>Puedes verificar sin crear una cuenta.</small>
+          </div>
+          <aside class="sample">
+            <strong>
+            <img src="../assets/icons/message.svg" width="20" height="20" alt=""> Ejemplo de verificación</strong>
+            <blockquote>«Tu paquete está retenido. Paga hoy para recibirlo».</blockquote>
+            <div class="warning">
+              <b>
+              <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> Te piden pagar con urgencia</b>
+              <p>Consulta el estado del envío por el canal oficial.</p>
+            </div>
+            <small>Mensaje ficticio para practicar.</small>
+          </aside>
+        </section>
+        <!-- HU-001 a HU-004 | Entrada de mensajes, enlaces, llamadas y dictado. -->
+        <section class="card" id="verificador">
+          <h2>Verificar un mensaje</h2>
+          <div class="actions">
+            <button data-mode="msg" aria-pressed="true">Mensaje o enlace</button>
+            <button data-mode="call" aria-pressed="false">Describir una llamada</button>
+          </div>
+          <div class="columns">
+            <div>
+              <p class="notice">Retira contraseñas, códigos y datos personales o financieros antes de pegar.</p>
+              <div id="prompts" hidden>
+              </div>
+              <label for="input" id="entryLabel">Mensaje o enlace</label>
+              <textarea id="input" maxlength="1500" autocomplete="off" placeholder="Pega aquí el mensaje o enlace sospechoso.">
+              </textarea>
+              <small id="count">0 / 1500</small>
+              <p class="muted">El análisis usa reglas en tu navegador. Los enlaces se tratan como texto. <a href="#privacidad">Cómo se usan tus datos</a>
+              </p>
+              <div class="actions">
+                <button id="analyze" class="primary" disabled>Analizar</button>
+                <button id="clear" hidden>× Limpiar texto</button>
+                <button id="paste">Pegar texto</button>
+                <button id="mic">🎙 Dictar por voz</button>
+              </div>
+              <p role="status" id="entryStatus">
+              </p>
+            </div>
+            <aside class="tip">
+              <h3>¿Necesitas ayuda?</h3>
+              <button id="copyHelp">Ayuda para copiar y pegar</button>
+            </aside>
+          </div>
+        </section>
+        <!-- HU-026, HU-031, HU-046, HU-047 | Accesos a recursos y preferencias. -->
+        <section class="card resources">
+          <h3>Recursos y preferencias</h3>
+          <div class="grid">
+            <a href="#contacto">Contacto de confianza</a>
+            <a href="#alertas">Alertas</a>
+            <a href="#privacidad">Privacidad</a>
+            <a href="#texto">Texto más grande</a>
+          </div>
+        </section>
+        <section class="notice quick">
+          <h3>Guías rápidas</h3>
+          <a class="primary" href="#pasos">3 pasos antes de actuar</a>
+        </section>
+      </div>
+      <section id="view" hidden>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <div id="dialogBody">
+      </div>
+      <button id="closeDialog">Cerrar</button>
+    </dialog>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img class="product-logo" src="../assets/images/digital-shield.png" width="132" height="90" alt="Digital Shield">
+          <p>Un producto de CyberShield · Proyecto académico de HCI, UPC</p>
+        </div>
+        <div class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="#verificador">Verificar</a>
+          <a href="#aprender">Aprender</a>
+          <a href="#ayuda">Ayuda</a>
+          <a href="#privacidad">Privacidad</a>
+        </div>
+        <p class="footer-credit">© 2026 CyberShield</p>
+      </div>
+    </footer>
+  </body>
+</html>
