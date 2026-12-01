@@ -337,8 +337,6 @@ progress {
 }
 
 .sticky {
-  position: sticky;
-  bottom: .5rem;
   background: white;
   padding: .5rem;
   border-radius: 12px;
