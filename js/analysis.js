@@ -10,12 +10,13 @@ function analyze(value, mode = 'msg') {
             title, detail, high
         });
     }
-    if (/urgente|ultimo aviso|inmediat|bloquearemos|en \d+ horas?|24 horas|paga hoy|plazo vence/.test(t))
-        add('Intento de presión detectado', 'Te apuran para que actúes antes de verificar. Tómate un momento.');
+    if (/\b(?:urgente|ultimo aviso|de inmediato|bloquearemos|paga hoy|plazo vence)\b/.test(t)
+        || /\b(?:paga|pague|transfiere|transfiera|transfieres|deposita|deposite|envia|confirma|verifica)\b.{0,70}\b\d+\s+horas?\b/.test(t))
+        add('Intento de presión detectado', 'Te apuran para que actúes antes de verificar. Evita hacer transferencias inmediatas bajo amenaza y verifica la solicitud por un canal oficial.');
     if (t.split(/[.!?;\n]+/).some(clause => /\b(?:ingres\w*|introduc\w*|escrib\w*|envi\w*|mand\w*|dict\w*|compart\w*|confirm\w*|proporcion\w*|entreg\w*|pidieron|pedia|piden|solicit\w*|dame|dig\w*|valid\w*)\b.{0,65}\b(?:codigo|clave|contrasena|pin|cvv|otp|token|(?:numero|datos) de (?:tu |la |mi )?tarjeta)\b/.test(clause) &&
         !/\b(?:nunca|jamas|no)\s+(?:te\s+)?(?:ingres\w*|introduc\w*|escrib\w*|envi\w*|mand\w*|dict\w*|compart\w*|entreg\w*|pid\w*|solicit\w*)\b/.test(clause)))
         add('Pedido de un dato privado', 'Te piden una clave o código que puede dar acceso a tu cuenta.');
-    if (/(?:yape|plin|transfer|deposit).{0,75}(?:urg|accidente|numero nuevo|familiar)|(?:papa|mama|familiar|hijo|accidente|emergencia).{0,90}(?:yap|plin|deposit|transfer)/.test(t))
+    if (/(?:yape|plin|transf(?:er|ier)|deposit).{0,75}(?:urg|accidente|numero nuevo|familiar)|(?:papa|mama|familiar|hijo|accidente|emergencia).{0,90}(?:yap|plin|deposit|transf(?:er|ier))/.test(t))
         add('Pedido de dinero de un supuesto familiar', 'Llama al número que ya conoces. Una cuenta de WhatsApp puede estar en manos de otra persona.');
     const prize = /\b(?:premios?|sorteos?|ganaste|gane|ganador[ae]?)\b/;
     const prizeFee = /\b(?:deposit\w*|transf(?:er|ier)\w*|pag(?:a|o|ue)\w*|abon\w*|(?:pid\w*|ped\w*|solicit\w*|envi\w*|mand\w*)\b.{0,30}\b(?:dinero|plata|soles))\b/;
@@ -47,22 +48,25 @@ function analyze(value, mode = 'msg') {
         add('Pago adelantado solicitado', 'Confirma las condiciones por un canal oficial antes de enviar dinero.');
     }
     {
-        const hosts = new Set();
+        const hosts = new Map();
         for (const match of t.matchAll(/(?:https?:\/\/|www\.)[^\s<>]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s<>]*)?/g)) {
             if (t[match.index - 1] === "@")
                 continue;
             try {
-                hosts.add(new URL(/^https?:/.test(match[0]) ? match[0] : 'https://' + match[0]).hostname.replace(/\.$/, ''));
+                const url = new URL(/^https?:/i.test(match[0]) ? match[0] : 'https://' + match[0]);
+                const host = url.hostname.replace(/\.$/, '');
+                const address = host.replaceAll('.', '[.]') + (url.pathname === '/' ? '' : url.pathname.replaceAll('.', '[.]'));
+                if (!hosts.has(host)) hosts.set(host, address);
             }
             catch {
             }
         }
-        for (const host of hosts) {
+        for (const [host, address] of hosts) {
             if (['bit.ly', 't.co', 'tinyurl.com', 'ow.ly', 'cutt.ly'].includes(host))
-                add('Destino oculto', 'El enlace es corto y oculta la dirección final. Busca el sitio oficial por tu cuenta.', false);
+                add('Destino oculto', 'El enlace es corto y oculta la dirección final. Busca el sitio oficial por tu cuenta. Dirección detectada: ' + address, false);
             for (const [bank, domains] of Object.entries(banks))
                 if (t.includes(bank) && !domains.some(d => host === d || host.endsWith('.' + d))) {
-                    add('El dominio difiere del banco mencionado', 'Entra desde la aplicación del banco. El enlace del mensaje queda como texto.');
+                    add('El dominio difiere del banco mencionado', 'Entra desde la aplicación del banco. Dirección detectada: ' + address);
                     break;
                 }
         }
