@@ -499,3 +499,7 @@ progress {
     grid-template-columns: 1fr;
   }
 }
+#sendAlert {
+  background-color: #fff;
+  border-color: #0d6259;
+}
