@@ -12,7 +12,7 @@ function analyze(value, mode = 'msg') {
     }
     if (/\b(?:urgente|ultimo aviso|de inmediato|bloquearemos|paga hoy|plazo vence)\b/.test(t)
         || /\b(?:paga|pague|transfiere|transfiera|transfieres|deposita|deposite|envia|confirma|verifica)\b.{0,70}\b\d+\s+horas?\b/.test(t))
-        add('Intento de presión detectado', 'Te apuran para que actúes antes de verificar. Evita hacer transferencias inmediatas bajo amenaza y verifica la solicitud por un canal oficial.');
+        add('Intento de presión detectado', 'Las entidades legítimas no te exigen transferencias inmediatas bajo amenaza. Verifica la solicitud por un canal oficial antes de transferir.');
     if (t.split(/[.!?;\n]+/).some(clause => /\b(?:ingres\w*|introduc\w*|escrib\w*|envi\w*|mand\w*|dict\w*|compart\w*|confirm\w*|proporcion\w*|entreg\w*|pidieron|pedia|piden|solicit\w*|dame|dig\w*|valid\w*)\b.{0,65}\b(?:codigo|clave|contrasena|pin|cvv|otp|token|(?:numero|datos) de (?:tu |la |mi )?tarjeta)\b/.test(clause) &&
         !/\b(?:nunca|jamas|no)\s+(?:te\s+)?(?:ingres\w*|introduc\w*|escrib\w*|envi\w*|mand\w*|dict\w*|compart\w*|entreg\w*|pid\w*|solicit\w*)\b/.test(clause)))
         add('Pedido de un dato privado', 'Te piden una clave o código que puede dar acceso a tu cuenta.');
@@ -63,7 +63,7 @@ function analyze(value, mode = 'msg') {
         }
         for (const [host, address] of hosts) {
             if (['bit.ly', 't.co', 'tinyurl.com', 'ow.ly', 'cutt.ly'].includes(host))
-                add('Destino oculto', 'El enlace es corto y oculta la dirección final. Busca el sitio oficial por tu cuenta. Dirección detectada: ' + address, false);
+                add('Destino oculto', 'Las empresas formales suelen mostrar su dirección web. Un enlace acortado puede ocultar el destino. Busca el sitio oficial por tu cuenta. Dirección detectada: ' + address, false);
             for (const [bank, domains] of Object.entries(banks))
                 if (t.includes(bank) && !domains.some(d => host === d || host.endsWith('.' + d))) {
                     add('El dominio difiere del banco mencionado', 'Entra desde la aplicación del banco. Dirección detectada: ' + address);
@@ -71,7 +71,7 @@ function analyze(value, mode = 'msg') {
                 }
         }
         if (mode === "msg" && /(?:soporte|banco|bcp|netflix|sunat|empresa|interbank)/.test(t) && /[\w.+-]+@(?:gmail|hotmail|outlook|yahoo)\./.test(t))
-            add('Remitente de correo personal', 'El remitente dice representar a una entidad y usa correo personal. Confirma con la entidad.');
+            add('Remitente de correo personal', 'El remitente dice representar a una entidad y usa un correo gratuito. Las empresas formales suelen usar su propio dominio de correo. Confirma el remitente por un canal oficial.');
     }
     const linkOnly = /^(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+(?:[/?#]\S*)?$/i.test(value.trim());
     const kind = signals.some(s => s.high) ? 'danger' : signals.length ? 'low' : (linkOnly || t.trim().length < 18 || /^llaman y cuelgan[.! ]*$/.test(t.trim())) ? 'short' : 'none';
