@@ -198,10 +198,10 @@ button: hover,a.action:hover,.actions a:hover,.grid a:hover {
   border-color: #c6d8d4
 }
 
-button: disabled {
+button:disabled {
   background: #e4ebe9;
   color: #526670;
-  cursor: default
+  cursor: default;
 }
 
 label {
